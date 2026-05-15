@@ -9,7 +9,7 @@ with open("/Users/okemotoaika/Desktop/Step/Week1/words.txt") as f:
 
 #同じanagramが大量にある時については後で考える
 
-def solution(random_word, dictionary):
+def binary_solution(random_word, dictionary):
     sorted_random_word = "".join(sorted(random_word))
     new_dictionary = sorted(dictionary)
     n = len(new_dictionary)
@@ -26,9 +26,21 @@ def solution(random_word, dictionary):
             first_idx = middle_idx + 1
         else:
             anagram.append(new_dictionary[middle_idx][1])
+            m = middle_idx - 1
+            while new_dictionary[m][0] == sorted_random_word:
+                    anagram.append(new_dictionary[m][1])
+                    m = m-1
+            m = middle_idx + 1    
+            while new_dictionary[m][0] == sorted_random_word:
+                    anagram.append(new_dictionary[m][1])
+                    m = m + 1
+
             break
         if first_idx > last_idx:
             break
     return anagram
+print(binary_solution("aa", dictionary))
 
-print(solution("", dictionary))
+#test cases
+#aaa (the first strings after sorting)
+#tea (several anagrams)
