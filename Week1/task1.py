@@ -17,17 +17,18 @@ def solution(random_word, dictionary):
     last_idx = n-1
     anagram = []
     #二分探索
-    while first_idx <= last_idx:
+    while True:
         print(first_idx, last_idx)
         middle_idx = (first_idx + last_idx ) // 2
-        if sorted_random_word < dictionary[middle_idx][0]:
+        if sorted_random_word < new_dictionary[middle_idx][0]:
             last_idx = middle_idx -1
-        elif sorted_random_word > dictionary[middle_idx][0]:
+        elif sorted_random_word > new_dictionary[middle_idx][0]:
             first_idx = middle_idx + 1
         else:
-            anagram.append(dictionary[middle_idx][1])
-        
+            anagram.append(new_dictionary[middle_idx][1])
+            break
+        if first_idx > last_idx:
+            break
     return anagram
 
-print(solution("aachen", dictionary))
-
+print(solution("", dictionary))
