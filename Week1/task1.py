@@ -7,8 +7,6 @@ with open("/Users/okemotoaika/Desktop/Step/Week1/words.txt") as f:
         sorted_word = "".join(sorted(original_word))
         dictionary.append([sorted_word, original_word])
 
-#同じanagramが大量にある時については後で考える
-
 def binary_solution(random_word, dictionary):
     sorted_random_word = "".join(sorted(random_word))
     new_dictionary = sorted(dictionary)
@@ -39,8 +37,37 @@ def binary_solution(random_word, dictionary):
         if first_idx > last_idx:
             break
     return anagram
-print(binary_solution("aa", dictionary))
 
+dictionary = []
+with open("/Users/okemotoaika/Desktop/Step/Week1/words.txt") as f:
+    for word in f:
+        #\nを削除
+        original_word = word.replace("\n","") 
+        dictionary.append(original_word)
+
+
+def count_solution(random_word, dictionary):
+    new_dictionary = []
+    for word in dictionary:
+        array = [0] * 26
+        for c in word:
+            array[ord(c) - ord("a")] += 1
+        new_dictionary.append([word, array])
+    array = [0] * 26
+    for c in random_word:
+        array[ord(c) - ord("a")] += 1
+    random_word_array = array
+    anagram = []
+    for i in range(len(new_dictionary)):
+        if new_dictionary[i][1] == random_word_array:
+            anagram.append(new_dictionary[i][0])
+    return anagram
+
+print(count_solution("", dictionary))
+
+            
+
+     
 #test cases
 #aaa (the first strings after sorting)
 #tea (several anagrams)
